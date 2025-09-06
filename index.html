@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="alternate icon" href="favicon.ico">
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <title>BotSpoty - Tu DJ Virtual</title>
+
+<!-- Widget Configuration -->
+<script type="module">
+	import { createChat } from 'https://cdn.jsdelivr.net/npm/@n8n/chat/dist/chat.bundle.es.js';
+
+	createChat({
+		webhookUrl: 'https://juanchoz94.app.n8n.cloud/webhook/43c93cc4-f772-4bdb-a7fa-3664b677b676/chat',
+		theme: {
+			primaryColor: '#1DB954',
+			textColor: '#191414',
+			backgroundColor: '#ffffff',
+			botMessageBackground: '#f0f0f0',
+			userMessageBackground: '#1DB954',
+			userMessageTextColor: '#ffffff',
+			botMessageTextColor: '#191414'
+		},
+		position: 'bottom-right',
+		showWelcomeScreen: true,
+		welcomeScreen: {
+			title: '¡Hola! Soy tu DJ Virtual',
+			subtitle: 'Solicita cualquier canción que quieras escuchar',
+			buttonText: 'Comenzar Chat'
+		}
+	});
+</script>
+<!-- Widget Script -->
+
+  </head>
+  <body>
+    <!-- Banner Musical -->
+    <header class="banner">
+      <div class="banner-content">
+        <div class="logo-section">
+          <div class="vinyl-container">
+            <div class="vinyl">
+              <div class="vinyl-center"></div>
+              <div class="vinyl-grooves"></div>
+            </div>
+            <div class="vinyl-shadow"></div>
+          </div>
+          <h1 class="title">BotSpoty</h1>
+          <p class="subtitle">Tu DJ Virtual Personal</p>
+        </div>
+        <div class="music-waves">
+          <div class="wave"></div>
+          <div class="wave"></div>
+          <div class="wave"></div>
+          <div class="wave"></div>
+          <div class="wave"></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Marquee de Canciones -->
+    <section class="songs-marquee">
+      <div class="marquee-container">
+        <div class="marquee-content" id="songsMarquee">
+          <div class="song-item">
+            <span class="song-title">🎵 Cargando canciones...</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contenido Principal -->
+    <main class="main-content">
+      <div class="container">
+        <div class="welcome-section">
+          <h2>¡Bienvenido a BotSpoty!</h2>
+          <p>Solicita tus canciones favoritas usando el chat. Nuestro bot te ayudará a encontrar y reproducir la música que más te gusta.</p>
+          
+          <!-- Información sobre Google Sheets -->
+          <div class="auth-section">
+            <p class="auth-info">🎵 Las canciones se cargan automáticamente desde Google Sheets</p>
+            <p class="auth-info-small">Asegúrate de que tu Google Sheet sea público para ver las canciones en tiempo real</p>
+          </div>
+          <div class="features">
+            <div class="feature">
+              <div class="feature-icon">🎵</div>
+              <h3>Solicita Canciones</h3>
+              <p>Pide cualquier canción que quieras escuchar</p>
+            </div>
+            <div class="feature">
+              <div class="feature-icon">🎧</div>
+              <h3>Reproducción Instantánea</h3>
+              <p>Tu música se reproduce inmediatamente</p>
+            </div>
+            <div class="feature">
+              <div class="feature-icon">📱</div>
+              <h3>Fácil de Usar</h3>
+              <p>Interfaz intuitiva y simple</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- El widget aparece flotante en la esquina -->
+    <n8n-chat></n8n-chat>
+
+    <!-- Script para integración con Google Sheets -->
+    <script src="google-sheets.js"></script>
+    
+    <!-- Script principal -->
+    <script>
+      // Cargar canciones cuando la página esté lista
+      document.addEventListener('DOMContentLoaded', function() {
+        // Cargar canciones desde Google Sheets
+        loadSongsFromGoogleSheets();
+        
+        // Agregar botón de refresh manual
+        addRefreshButton();
+        
+        // Verificar que el chat se haya cargado correctamente
+        setTimeout(checkChatWidget, 2000);
+      });
+
+      // Función para agregar botón de refresh
+      function addRefreshButton() {
+        const marqueeSection = document.querySelector('.songs-marquee');
+        if (marqueeSection) {
+          const refreshBtn = document.createElement('button');
+          refreshBtn.innerHTML = '🔄';
+          refreshBtn.className = 'refresh-btn';
+          refreshBtn.title = 'Actualizar canciones';
+          refreshBtn.onclick = refreshSongs;
+          
+          marqueeSection.style.position = 'relative';
+          marqueeSection.appendChild(refreshBtn);
+        }
+      }
+
+      // Función para verificar que el chat widget esté funcionando
+      function checkChatWidget() {
+        const chatWidget = document.querySelector('n8n-chat');
+        if (!chatWidget) {
+          console.warn('Chat widget no encontrado');
+        } else {
+          console.log('Chat widget cargado correctamente');
+        }
+      }
+
+      // Función para debug del chat
+      function debugChat() {
+        const chatWidget = document.querySelector('n8n-chat');
+        console.log('Chat widget:', chatWidget);
+        
+        if (chatWidget) {
+          const chatButton = chatWidget.querySelector('.chat-widget-button');
+          const chatWindow = chatWidget.querySelector('.chat-widget-window');
+          const chatInput = chatWidget.querySelector('.chat-input');
+          
+          console.log('Chat button:', chatButton);
+          console.log('Chat window:', chatWindow);
+          console.log('Chat input:', chatInput);
+        }
+      }
+
+      // Exponer función de debug globalmente
+      window.debugChat = debugChat;
+    </script>
+  </body>
+</html>
+
+
+
+

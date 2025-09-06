@@ -1,0 +1,559 @@
+@import url('https://cdn.jsdelivr.net/npm/@n8n/chat/dist/style.css');
+
+:root {
+  /* Colores principales del tema musical */
+  --primary-color: #1DB954;
+  --secondary-color: #191414;
+  --accent-color: #1ed760;
+  --text-light: #ffffff;
+  --text-dark: #191414;
+  --gradient-bg: linear-gradient(135deg, #1DB954 0%, #1ed760 50%, #1DB954 100%);
+  --neon-glow: #00ff88;
+  --vinyl-color: #2d2d2d;
+  
+  /* Colores chat n8n actualizados */
+  --chat--color-primary: #1DB954; /*Color circulo pequeño*/
+  --chat--color-primary-shade-50: #1ed760; /*Color hover*/
+  --chat--color-primary-shade-100: #ffffff; /*Color hover clic*/
+
+  --chat--color-dark: #191414; /*Color encabezado y texto*/
+  --chat--color-light: #ffffff; /*Color background chat*/
+
+  --chat--message--bot--background: #f0f0f0; /*Color background texto bot*/
+  --chat--message--bot--color: #191414; /*Color texto bot*/
+
+  --chat--message--user--background: #1DB954; /*Color background texto user*/
+  --chat--message--user--color: #ffffff; /*Color texto user*/
+
+  --chat--color-secondary: #1ed760; /*Color boton enviar*/
+  --chat--color-white: #191414; /*Color chat pequeño*/
+}
+
+/* Estilos adicionales para el chat n8n */
+n8n-chat {
+  z-index: 9999 !important;
+}
+
+/* Asegurar que el chat no se vea afectado por nuestros estilos */
+n8n-chat * {
+  box-sizing: border-box !important;
+}
+
+/* Estilos para el botón flotante del chat */
+n8n-chat .chat-widget-button {
+  background: var(--primary-color) !important;
+  border-radius: 50% !important;
+  box-shadow: 0 4px 20px rgba(29, 185, 84, 0.4) !important;
+  transition: all 0.3s ease !important;
+}
+
+n8n-chat .chat-widget-button:hover {
+  background: var(--accent-color) !important;
+  transform: scale(1.1) !important;
+  box-shadow: 0 6px 25px rgba(29, 185, 84, 0.6) !important;
+}
+
+/* Estilos para la ventana del chat */
+n8n-chat .chat-widget-window {
+  border-radius: 15px !important;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3) !important;
+  border: 2px solid var(--primary-color) !important;
+}
+
+/* Estilos para el área de entrada de texto */
+n8n-chat .chat-input-container {
+  border-top: 1px solid var(--primary-color) !important;
+  background: #ffffff !important;
+}
+
+n8n-chat .chat-input {
+  border: 2px solid var(--primary-color) !important;
+  border-radius: 25px !important;
+  padding: 12px 20px !important;
+  font-size: 14px !important;
+  color: var(--text-dark) !important;
+  background: #ffffff !important;
+}
+
+n8n-chat .chat-input::placeholder {
+  color: #666666 !important;
+}
+
+n8n-chat .chat-input:focus {
+  outline: none !important;
+  border-color: var(--accent-color) !important;
+  box-shadow: 0 0 10px rgba(29, 185, 84, 0.3) !important;
+  color: var(--text-dark) !important;
+}
+
+/* Estilos para el botón de envío */
+n8n-chat .chat-send-button {
+  background: var(--primary-color) !important;
+  border: none !important;
+  border-radius: 50% !important;
+  color: white !important;
+  transition: all 0.3s ease !important;
+}
+
+n8n-chat .chat-send-button:hover {
+  background: var(--accent-color) !important;
+  transform: scale(1.1) !important;
+}
+
+n8n-chat .chat-send-button:disabled {
+  background: #cccccc !important;
+  cursor: not-allowed !important;
+}
+
+/* Estilos adicionales para el input del chat */
+n8n-chat input[type="text"],
+n8n-chat textarea,
+n8n-chat .message-input,
+n8n-chat .input-field {
+  color: var(--text-dark) !important;
+  background: #ffffff !important;
+}
+
+n8n-chat input[type="text"]::placeholder,
+n8n-chat textarea::placeholder,
+n8n-chat .message-input::placeholder,
+n8n-chat .input-field::placeholder {
+  color: #666666 !important;
+}
+
+/* Asegurar que el texto sea visible en todos los estados */
+n8n-chat input[type="text"]:focus,
+n8n-chat textarea:focus,
+n8n-chat .message-input:focus,
+n8n-chat .input-field:focus {
+  color: var(--text-dark) !important;
+  background: #ffffff !important;
+}
+
+
+/* Reset y estilos base */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Roboto', sans-serif;
+  background: var(--secondary-color);
+  color: var(--text-light);
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* Banner Musical */
+.banner {
+  background: var(--gradient-bg);
+  padding: 2rem 0;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(29, 185, 84, 0.3);
+}
+
+.banner::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="music" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse"><text x="10" y="15" text-anchor="middle" font-size="12" fill="rgba(255,255,255,0.1)">♪</text></pattern></defs><rect width="100" height="100" fill="url(%23music)"/></svg>');
+  opacity: 0.3;
+}
+
+.banner-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  position: relative;
+  z-index: 2;
+}
+
+.logo-section {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+/* Vinilo animado */
+.vinyl-container {
+  position: relative;
+  width: 80px;
+  height: 80px;
+}
+
+.vinyl {
+  width: 80px;
+  height: 80px;
+  background: var(--vinyl-color);
+  border-radius: 50%;
+  position: relative;
+  animation: spin 3s linear infinite;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.vinyl-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 20px;
+  height: 20px;
+  background: var(--secondary-color);
+  border-radius: 50%;
+  border: 2px solid var(--primary-color);
+}
+
+.vinyl-grooves {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 60px;
+  height: 60px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+}
+
+.vinyl-grooves::before,
+.vinyl-grooves::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+}
+
+.vinyl-grooves::before {
+  width: 40px;
+  height: 40px;
+}
+
+.vinyl-grooves::after {
+  width: 20px;
+  height: 20px;
+}
+
+.vinyl-shadow {
+  position: absolute;
+  bottom: -5px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 70px;
+  height: 10px;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 50%;
+  filter: blur(5px);
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.title {
+  font-family: 'Orbitron', monospace;
+  font-size: 3rem;
+  font-weight: 900;
+  color: var(--text-light);
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+  margin: 0;
+}
+
+.subtitle {
+  font-size: 1.2rem;
+  color: rgba(255, 255, 255, 0.9);
+  margin: 0;
+  font-weight: 300;
+}
+
+/* Ondas musicales */
+.music-waves {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.wave {
+  width: 4px;
+  height: 20px;
+  background: var(--text-light);
+  border-radius: 2px;
+  animation: wave 1.5s ease-in-out infinite;
+}
+
+.wave:nth-child(2) { animation-delay: 0.1s; }
+.wave:nth-child(3) { animation-delay: 0.2s; }
+.wave:nth-child(4) { animation-delay: 0.3s; }
+.wave:nth-child(5) { animation-delay: 0.4s; }
+
+@keyframes wave {
+  0%, 100% { height: 20px; }
+  50% { height: 40px; }
+}
+
+/* Marquee de Canciones */
+.songs-marquee {
+  background: var(--secondary-color);
+  padding: 1rem 0;
+  border-top: 2px solid var(--primary-color);
+  border-bottom: 2px solid var(--primary-color);
+  overflow: hidden;
+  position: relative;
+}
+
+.songs-marquee::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(90deg, 
+    var(--secondary-color) 0%, 
+    transparent 10%, 
+    transparent 90%, 
+    var(--secondary-color) 100%);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.marquee-container {
+  width: 100%;
+  overflow: hidden;
+}
+
+.marquee-content {
+  display: flex;
+  animation: marquee 20s linear infinite;
+  gap: 2rem;
+}
+
+.song-item {
+  flex-shrink: 0;
+  padding: 0.5rem 1rem;
+  background: rgba(29, 185, 84, 0.1);
+  border: 1px solid var(--primary-color);
+  border-radius: 25px;
+  white-space: nowrap;
+}
+
+.song-title {
+  color: var(--neon-glow);
+  font-weight: 500;
+  text-shadow: 0 0 10px var(--neon-glow);
+  font-size: 1rem;
+}
+
+@keyframes marquee {
+  0% { transform: translateX(100%); }
+  100% { transform: translateX(-100%); }
+}
+
+/* Botón de refresh */
+.refresh-btn {
+  position: absolute;
+  top: 50%;
+  right: 20px;
+  transform: translateY(-50%);
+  background: var(--primary-color);
+  border: none;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  font-size: 1.2rem;
+  cursor: pointer;
+  z-index: 3;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 10px rgba(29, 185, 84, 0.3);
+}
+
+.refresh-btn:hover {
+  background: var(--accent-color);
+  transform: translateY(-50%) scale(1.1);
+  box-shadow: 0 4px 15px rgba(29, 185, 84, 0.5);
+}
+
+.refresh-btn:active {
+  transform: translateY(-50%) scale(0.95);
+}
+
+/* Contenido Principal */
+.main-content {
+  padding: 3rem 0;
+  background: var(--secondary-color);
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.welcome-section h2 {
+  font-family: 'Orbitron', monospace;
+  font-size: 2.5rem;
+  color: var(--primary-color);
+  text-align: center;
+  margin-bottom: 1rem;
+  text-shadow: 0 0 20px rgba(29, 185, 84, 0.5);
+}
+
+.welcome-section p {
+  text-align: center;
+  font-size: 1.2rem;
+  color: rgba(255, 255, 255, 0.8);
+  margin-bottom: 2rem;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Sección de autenticación */
+.auth-section {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.auth-info {
+  font-size: 1rem;
+  color: rgba(255, 255, 255, 0.8);
+  margin: 0 0 0.5rem 0;
+  font-weight: 500;
+}
+
+.auth-info-small {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.6);
+  margin: 0;
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  margin-top: 3rem;
+  margin-right: 100px; /* Espacio para el chat */
+  padding-right: 2rem;
+}
+
+.feature {
+  background: rgba(29, 185, 84, 0.1);
+  border: 1px solid var(--primary-color);
+  border-radius: 15px;
+  padding: 2rem;
+  text-align: center;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.feature::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(29, 185, 84, 0.2), transparent);
+  transition: left 0.5s ease;
+}
+
+.feature:hover::before {
+  left: 100%;
+}
+
+.feature:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(29, 185, 84, 0.3);
+  border-color: var(--accent-color);
+}
+
+.feature-icon {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+
+.feature h3 {
+  font-family: 'Orbitron', monospace;
+  color: var(--primary-color);
+  margin-bottom: 1rem;
+  font-size: 1.3rem;
+}
+
+.feature p {
+  color: rgba(255, 255, 255, 0.8);
+  line-height: 1.6;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .features {
+    margin-right: 50px;
+    padding-right: 1rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .banner-content {
+    flex-direction: column;
+    text-align: center;
+    gap: 1rem;
+  }
+  
+  .title {
+    font-size: 2rem;
+  }
+  
+  .subtitle {
+    font-size: 1rem;
+  }
+  
+  .welcome-section h2 {
+    font-size: 2rem;
+  }
+  
+  .features {
+    grid-template-columns: 1fr;
+    margin-right: 0;
+    padding-right: 0;
+  }
+  
+  .marquee-content {
+    animation-duration: 15s;
+  }
+}
+
+@media (max-width: 480px) {
+  .banner {
+    padding: 1rem 0;
+  }
+  
+  .vinyl-container {
+    width: 60px;
+    height: 60px;
+  }
+  
+  .vinyl {
+    width: 60px;
+    height: 60px;
+  }
+  
+  .title {
+    font-size: 1.5rem;
+  }
+  
+  .main-content {
+    padding: 2rem 0;
+  }
+}
